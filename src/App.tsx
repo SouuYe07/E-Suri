@@ -500,7 +500,7 @@ export default function App() {
                         : 'bg-amber-500/15 text-amber-300'
                     }`}
                   >
-                    {simulation ? 'SIM MODE' : faceDetected ? 'FACE LOCKED' : 'NO FACE'}
+                    {simulation ? 'SIM MODE' : faceDetected ? 'SIGNAL LOCK' : 'NO SIGNAL'}
                   </span>
                 </div>
 
@@ -643,10 +643,6 @@ export default function App() {
                     >
                       {isBusy ? 'Stop / Cancel (Esc)' : 'Reset'}
                     </button>
-                    <span className="text-xs text-slate-500">
-                      {displayMetrics.sampleCount}/300 frames · {Math.round(displayMetrics.frameRate)} FPS acquired
-                      {!simulation && visionFps > 0 ? ` · vision ${Math.round(visionFps)} FPS` : ''}
-                    </span>
                   </div>
                 </div>
               </section>
@@ -722,12 +718,12 @@ export default function App() {
                       <div className="mt-2 space-y-1">
                         <p className="text-[11px] text-amber-300">
                           {tooDark
-                            ? 'Low light detected — move toward diffuse lighting or use fingertip/calibration mode.'
+                            ? 'Low light detected — move toward diffuse lighting or enable Screen Fill Light.'
                             : tooMuchMotion
-                              ? 'Excessive head movement detected — ask the patient to sit still.'
+                              ? 'Hold Still — movement detected.'
                               : channelClipping
                                 ? 'Overexposed — lower fill brightness.'
-                                : 'Face not locked — centre the face in the frame.'}
+                                : 'No Signal Lock — centre your face in the frame.'}
                         </p>
                         {tooDark && !fillLight && !simulation && (
                           <button
@@ -810,41 +806,75 @@ export default function App() {
               </div>
             </div>
 
-            {/* Live signal charts */}
-            <div className="grid gap-5 lg:grid-cols-2">
-              <section className="rounded-2xl border border-white/8 bg-slate-900/40 p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-white">Blood Volume Pulse</h2>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500">
-                    amber dots · systolic peaks
-                  </span>
+            {/* Collapsed-by-default diagnostics & live signal charts */}
+            <details className="rounded-2xl border border-white/10 bg-slate-950/85 p-4 shadow-xl shadow-black/30 backdrop-blur">
+              <summary className="cursor-pointer select-none text-sm font-semibold text-slate-200 hover:text-white">
+                Diagnostics
+              </summary>
+              <div className="mt-4 space-y-4">
+                <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-5">
+                  <div className="rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-400">Frames</div>
+                    <div className="mt-0.5 font-mono text-slate-200">{displayMetrics.sampleCount}/300</div>
+                  </div>
+                  <div className="rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-400">FPS</div>
+                    <div className="mt-0.5 font-mono text-slate-200">
+                      {Math.round(displayMetrics.frameRate)}
+                      {!simulation && visionFps > 0 ? ` (vision ${Math.round(visionFps)})` : ''}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-400">Dominant Freq</div>
+                    <div className="mt-0.5 font-mono text-slate-200">
+                      {displayMetrics.peakFreq > 0 ? `${displayMetrics.peakFreq.toFixed(2)} Hz` : '—'}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-400">Motion Index</div>
+                    <div className="mt-0.5 font-mono text-slate-200">{displayMetrics.motionIndex.toFixed(2)}</div>
+                  </div>
+                  <div className="rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-400">Luminance</div>
+                    <div className="mt-0.5 font-mono text-slate-200">{Math.round(displayMetrics.luminance * 100)}%</div>
+                  </div>
                 </div>
-                <div className="h-44">
-                  <LiveOscilloscope
-                    waveform={displayMetrics.waveform}
-                    peaks={displayMetrics.peaks}
-                    isLive={isLive}
-                    bpm={displayMetrics.bpm}
-                  />
+                <div className="grid gap-5 lg:grid-cols-2">
+                  <section className="rounded-2xl border border-white/8 bg-slate-900/40 p-4">
+                    <div className="mb-3 flex items-center justify-between">
+                      <h2 className="text-sm font-semibold text-white">Blood Volume Pulse</h2>
+                      <span className="text-[10px] uppercase tracking-wider text-slate-500">
+                        amber dots · systolic peaks
+                      </span>
+                    </div>
+                    <div className="h-44">
+                      <LiveOscilloscope
+                        waveform={displayMetrics.waveform}
+                        peaks={displayMetrics.peaks}
+                        isLive={isLive}
+                        bpm={displayMetrics.bpm}
+                      />
+                    </div>
+                  </section>
+                  <section className="rounded-2xl border border-white/8 bg-slate-900/40 p-4">
+                    <div className="mb-3 flex items-center justify-between">
+                      <h2 className="text-sm font-semibold text-white">FFT Spectrum Lock</h2>
+                      <span className="text-[10px] uppercase tracking-wider text-slate-500">
+                        1024-point · 40–180 BPM
+                      </span>
+                    </div>
+                    <div className="h-44">
+                      <FftSpectrumChart
+                        spectrumHz={displayMetrics.spectrumHz}
+                        spectrumPower={displayMetrics.spectrumPower}
+                        bpm={displayMetrics.bpm}
+                        isLive={isLive}
+                      />
+                    </div>
+                  </section>
                 </div>
-              </section>
-              <section className="rounded-2xl border border-white/8 bg-slate-900/40 p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-white">FFT Spectrum Lock</h2>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500">
-                    1024-point · 40–180 BPM
-                  </span>
-                </div>
-                <div className="h-44">
-                  <FftSpectrumChart
-                    spectrumHz={displayMetrics.spectrumHz}
-                    spectrumPower={displayMetrics.spectrumPower}
-                    bpm={displayMetrics.bpm}
-                    isLive={isLive}
-                  />
-                </div>
-              </section>
-            </div>
+              </div>
+            </details>
           </div>
         ) : (
           <div className="space-y-5">
