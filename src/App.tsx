@@ -1224,11 +1224,11 @@ export default function App() {
                 <section className="rounded-2xl border border-white/[0.08] bg-[#0e1117]/90 p-5 shadow-xl shadow-black/30 backdrop-blur-md">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#f3f5f8]">Dynamic Booking Queue</h3>
-                      <p className="text-xs text-[#9aa3b2]">High-acuity scans automatically bubble to the top</p>
+                      <h3 className="text-sm font-semibold text-[#f3f5f8]">Clinical Acuity Flagging</h3>
+                      <p className="text-xs text-[#9aa3b2]">Pre-Consult Acuity Tier (Routine, Elevated Attention, Urgent Review)</p>
                     </div>
                     <span className="rounded-full bg-[#8b5cf6]/15 px-3 py-1 text-[10px] font-semibold text-[#8b5cf6]">
-                      AUTO-PRIORITIZED
+                      ACUITY TIERED
                     </span>
                   </div>
                   <div className="mt-4 space-y-2">

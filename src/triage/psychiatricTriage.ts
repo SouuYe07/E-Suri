@@ -169,8 +169,8 @@ export interface QueuePatient {
 export const MOCK_QUEUE: QueuePatient[] = [
   {
     id: 'EK-2041',
-    name: 'J. Delacroix',
-    initials: 'JD',
+    name: 'Maya Lin',
+    initials: 'ML',
     reason: 'Panic symptoms',
     waitMinutes: 4,
     tier: 'urgent',
@@ -179,8 +179,8 @@ export const MOCK_QUEUE: QueuePatient[] = [
   },
   {
     id: 'EK-2042',
-    name: 'A. Mensah',
-    initials: 'AM',
+    name: 'David Miller',
+    initials: 'DM',
     reason: 'Medication review',
     waitMinutes: 11,
     tier: 'elevated',
@@ -189,8 +189,8 @@ export const MOCK_QUEUE: QueuePatient[] = [
   },
   {
     id: 'EK-2043',
-    name: 'S. Rahman',
-    initials: 'SR',
+    name: 'Sarah Jenkins',
+    initials: 'SJ',
     reason: 'Sleep concerns',
     waitMinutes: 18,
     tier: 'routine',
@@ -199,8 +199,8 @@ export const MOCK_QUEUE: QueuePatient[] = [
   },
   {
     id: 'EK-2044',
-    name: 'M. Okafor',
-    initials: 'MO',
+    name: 'Marcus Vance',
+    initials: 'MV',
     reason: 'Follow-up',
     waitMinutes: 25,
     tier: 'routine',
