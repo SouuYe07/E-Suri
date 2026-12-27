@@ -37,7 +37,7 @@ export function FftSpectrumChart({ spectrumHz, spectrumPower, bpm, isLive }: Pro
       ctx.fillRect(0, 0, width, height)
 
       const padL = 32
-      const padR = 12
+      const padR = 38
       const padT = 20
       const padB = 22
       const plotW = width - padL - padR
@@ -129,7 +129,7 @@ export function FftSpectrumChart({ spectrumHz, spectrumPower, bpm, isLive }: Pro
     // Draw once for the initial/idle state; keep animating only during capture.
     draw()
     return () => cancelAnimationFrame(raf)
-  }, [])
+  }, [isLive, bpm, spectrumHz, spectrumPower])
 
   return <canvas ref={canvasRef} className="h-full w-full rounded-lg" aria-label="FFT cardiac frequency spectrum" />
 }
