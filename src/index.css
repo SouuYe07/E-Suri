@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --color-clinic-950: #071a20;
+  --color-clinic-900: #0b2b33;
+  --color-clinic-800: #0f3e48;
+  --color-clinic-700: #116170;
+  --color-clinic-600: #12808e;
+  --color-clinic-500: #16a3a8;
+  --color-clinic-400: #2ac7c1;
+  --color-clinic-300: #6fe3d8;
+}
+
+:root {
+  color: #e2e8f0;
+  background: #071016;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(20, 184, 166, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(56, 189, 248, 0.08), transparent 60%),
+    #071016;
+}
+
+canvas {
+  display: block;
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.live-dot {
+  animation: pulse-ring 1.6s ease-in-out infinite;
+}
+
+/* Hide number input spinners for the 1-5 distress control. */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
